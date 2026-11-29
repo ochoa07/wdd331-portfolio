@@ -27,6 +27,8 @@ The site deploys to GitHub Pages after each push to main.
 - [`min-width: 0` on Flex Items](unit-4/flex-min-width/index.html)
 - [Resume](resume.html)
 - [Contact](contact.html)
+- [Animation Choreography and Custom Easing](unit-6/choreography/index.html)
+- [Meaningful Motion](unit-6/motion/index.html)
 
 
 ## Color System and Dark Mode

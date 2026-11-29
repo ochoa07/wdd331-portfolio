@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animation Choreography and Custom Easing | WDD 331R</title>
+  <link rel="stylesheet" href="choreography.css">
+  <script src="choreography.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../index.html">← Back to portfolio</a>
+      <h1>Animation Choreography and Custom Easing</h1>
+      <p>See what happens when you change when an animation starts and how it moves.</p>
+    </header>
+
+    <section>
+      <h2>1. Make the cards appear one at a time</h2>
+      <p>Press Replay to see all six cards appear together. Then turn on Stagger and replay.</p>
+
+      <div class="controls">
+        <button type="button" id="replay">Replay</button>
+        <label><input type="checkbox" id="stagger"> Stagger</label>
+        <label><input type="checkbox" id="slow"> Slow motion</label>
+        <label><input type="checkbox" id="fill" checked> Fill mode: both</label>
+        <button type="button" id="add-card">Add seventh card</button>
+      </div>
+
+      <div class="stage">
+        <ol id="cards" class="card-grid">
+          <li class="card" style="--index: 0">Card 1</li>
+          <li class="card" style="--index: 1">Card 2</li>
+          <li class="card" style="--index: 2">Card 3</li>
+          <li class="card" style="--index: 3">Card 4</li>
+          <li class="card" style="--index: 4">Card 5</li>
+          <li class="card" style="--index: 5">Card 6</li>
+        </ol>
+      </div>
+
+      <pre><code>animation-delay: calc(var(--index, 0) * var(--step));
+animation-fill-mode: both;</code></pre>
+
+      <p>With Stagger on, each card starts 60 ms after the one before it at normal speed. The seventh card uses the same CSS with <code>--index: 6</code>.</p>
+      <p>To see what <code>both</code> does, turn on Stagger and Slow motion, uncheck Fill mode, and replay. Watch the later cards flash before they fade in.</p>
+    </section>
+
+    <section>
+      <h2>2. Compare two easing curves</h2>
+      <p>Both dots have the same duration. Watch how each one reaches the dashed line.</p>
+      <button type="button" id="compare">Play both in slow motion</button>
+
+      <div class="examples" id="curves">
+        <div>
+          <h3>Smooth entrance</h3>
+          <div class="track" aria-hidden="true"><span class="dot smooth"></span></div>
+          <pre><code>cubic-bezier(0.16, 1, 0.3, 1)</code></pre>
+          <p>Starts fast and slows down near the end.</p>
+          <a href="https://cubic-bezier.com/#.16,1,.3,1">See the smooth curve</a>
+        </div>
+
+        <div>
+          <h3>Spring entrance</h3>
+          <div class="track" aria-hidden="true"><span class="dot spring"></span></div>
+          <pre><code>cubic-bezier(0.34, 1.56, 0.64, 1)</code></pre>
+          <p>Goes past the line briefly, then settles back.</p>
+          <a href="https://cubic-bezier.com/#.34,1.56,.64,1">See the spring curve</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Fade from a placeholder to real content</h2>
+      <p>Click Load content. The gray boxes fade out as the content fades in.</p>
+      <button type="button" id="load">Load content</button>
+
+      <div class="stage">
+        <div id="loading" class="card-grid">
+          <div class="slot" style="--index: 0">
+            <div class="placeholder" aria-hidden="true"></div>
+            <div class="result">Project overview</div>
+          </div>
+          <div class="slot" style="--index: 1">
+            <div class="placeholder" aria-hidden="true"></div>
+            <div class="result">Design notes</div>
+          </div>
+          <div class="slot" style="--index: 2">
+            <div class="placeholder" aria-hidden="true"></div>
+            <div class="result">Next steps</div>
+          </div>
+        </div>
+      </div>
+
+      <pre><code>.slot { display: grid; }
+.slot &gt; * { grid-area: 1 / 1; }</code></pre>
+      <p>The placeholder and content share the same grid cell, so the layout stays in place during the fade.</p>
+    </section>
+  </main>
+</body>
+</html>
