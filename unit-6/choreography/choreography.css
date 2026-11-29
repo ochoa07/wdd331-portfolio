@@ -1,0 +1,254 @@
+:root {
+  /* Starts quickly and slows down so the cards settle smoothly. */
+  --smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Goes past the destination briefly, then settles back. */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8f6fc;
+  color: #292538;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  max-width: 68rem;
+  margin: auto;
+  padding: 2rem 1.25rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+}
+
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.3;
+}
+
+section {
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #e0d9ec;
+  border-radius: 1rem;
+  background: white;
+}
+
+a {
+  color: #59417e;
+}
+
+button {
+  padding: .5rem .85rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #59417e;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #a25200;
+  outline-offset: 3px;
+}
+
+input {
+  accent-color: #59417e;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.stage {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: .75rem;
+  background: #f5f1fa;
+}
+
+pre {
+  padding: .85rem 1rem;
+  border-radius: .5rem;
+  background: #292538;
+  color: #f4eafe;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-grid,
+.examples {
+  display: grid;
+  gap: .75rem;
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.examples {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  margin-top: 1rem;
+}
+
+.card,
+.result {
+  padding: .8rem;
+  border: 1px solid #d8c9ec;
+  border-radius: .6rem;
+  background: #eee5f8;
+  font-weight: 650;
+  text-align: center;
+}
+
+/* Card entrance */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#cards {
+  --duration: 400ms;
+  --step: 0ms;
+}
+
+#cards.stagger {
+  --step: 60ms;
+}
+
+#cards.slow {
+  --duration: 2000ms;
+}
+
+#cards.slow.stagger {
+  --step: 300ms;
+}
+
+#cards.play .card {
+  animation-name: slide-up;
+  animation-duration: var(--duration);
+  animation-delay: calc(var(--index, 0) * var(--step));
+  animation-timing-function: var(--smooth);
+  animation-fill-mode: both;
+}
+
+#cards.play.no-fill .card {
+  animation-fill-mode: none;
+}
+
+/* Easing comparison */
+.track {
+  position: relative;
+  height: 3rem;
+  border-radius: .6rem;
+  background: #f5f1fa;
+}
+
+.track::after {
+  position: absolute;
+  inset: 0 auto 0 78%;
+  border-left: 2px dashed #806894;
+  content: "";
+}
+
+.dot {
+  position: absolute;
+  z-index: 1;
+  top: .75rem;
+  left: 78%;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #59417e;
+}
+
+.smooth {
+  --curve: var(--smooth);
+}
+
+.spring {
+  --curve: var(--spring);
+  background: #a13e72;
+}
+
+@keyframes move-dot {
+  from { left: 10%; }
+  to { left: 78%; }
+}
+
+#curves.play .dot {
+  animation: move-dot 2400ms var(--curve) both;
+}
+
+/* Skeleton-to-content crossfade */
+.slot {
+  display: grid;
+}
+
+.slot > * {
+  grid-area: 1 / 1;
+}
+
+.placeholder {
+  border-radius: .6rem;
+  background: linear-gradient(#bdb2cc, #bdb2cc) center / 55% .6rem no-repeat #e4ddea;
+}
+
+#loading:not(.play) .result {
+  visibility: hidden;
+}
+
+@keyframes fade-placeholder {
+  to { opacity: 0; }
+}
+
+#loading.play .placeholder {
+  animation: fade-placeholder 300ms ease-in forwards;
+  animation-delay: calc(var(--index, 0) * 80ms);
+}
+
+#loading.play .result {
+  animation: slide-up 400ms var(--smooth) both;
+  animation-delay: calc(var(--index, 0) * 80ms + 150ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cards.play .card,
+  #curves.play .dot,
+  #loading.play .placeholder,
+  #loading.play .result {
+    animation: none;
+    opacity: 1;
+  }
+
+  #loading.play .placeholder {
+    visibility: hidden;
+  }
+}
