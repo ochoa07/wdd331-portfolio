@@ -77,6 +77,8 @@
     }
 }
 
-html:has(body.resume-page) {
-    color-scheme: light dark;
+@media (prefers-color-scheme: dark) {
+    html:has(body.resume-page) {
+        color-scheme: dark;
+    }
 }
