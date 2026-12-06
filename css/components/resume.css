@@ -76,3 +76,7 @@
         padding: var(--spacing-lg);
     }
 }
+
+html:has(body.resume-page) {
+    color-scheme: light dark;
+}

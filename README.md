@@ -25,7 +25,7 @@ The site deploys to GitHub Pages after each push to main.
 - [Container Query Demo](unit-4/advanced/container-demo.html)
 - [Sticky Positioning Demo](unit-4/advanced/sticky-demo.html)
 - [`min-width: 0` on Flex Items](unit-4/flex-min-width/index.html)
-- [Resume](resume.html)
+- [Resume](resume.html) — Includes the Accessible SVG Icon System.
 - [Contact](contact.html)
 - [Animation Choreography and Custom Easing](unit-6/choreography/index.html)
 - [Meaningful Motion](unit-6/motion/index.html)
