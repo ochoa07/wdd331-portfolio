@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styling SVG with CSS | WDD 331R</title>
+  <link rel="stylesheet" href="styling-svg.css">
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../index.html">← Back to Practice Site</a>
+      <h1>Styling SVG with CSS</h1>
+      <p>Find out which style wins and how an icon can match the text next to it.</p>
+    </header>
+
+    <section aria-labelledby="cascade-title">
+      <h2 id="cascade-title">1. Which color wins?</h2>
+      <p>The circle starts with a gold fill. Turn on the options one at a time and see which color takes over.</p>
+
+      <fieldset>
+        <legend>Styles to apply</legend>
+        <label><input type="checkbox" checked disabled> Presentation attribute · Gold</label>
+        <label><input type="checkbox" id="element-rule"> Element selector · Purple</label>
+        <label><input type="checkbox" id="class-rule"> CSS class · Blue</label>
+        <label><input type="checkbox" id="inline-style"> Inline style · Green</label>
+      </fieldset>
+
+      <div class="stage">
+        <svg id="paint-demo" viewBox="0 0 100 100" aria-hidden="true">
+          <circle id="paint-circle" cx="50" cy="50" r="36" fill="gold"/>
+        </svg>
+        <p id="winner" role="status">Winner: presentation attribute · Gold</p>
+      </div>
+
+      <p><strong>Try it:</strong> Turn on Purple first. Even a simple <code>circle</code> selector can override the gold presentation attribute.</p>
+    </section>
+
+    <section aria-labelledby="inheritance-title">
+      <h2 id="inheritance-title">2. Make an icon match its link</h2>
+      <p>Hover over the link or reach it with the Tab key. Watch the text and the heart change together.</p>
+
+      <div class="stage">
+        <a class="icon-link" href="../../index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21 3.7 13a5.2 5.2 0 0 1 7.4-7.3L12 6.6l.9-.9a5.2 5.2 0 0 1 7.4 7.3Z"/>
+          </svg>
+          Back to my Practice Site
+        </a>
+      </div>
+
+      <p>The link sets <code>color</code>. The heart uses <code>stroke: currentColor</code>, so its outline follows the text color.</p>
+    </section>
+  </main>
+
+  <script>
+    const preview = document.querySelector('#paint-demo');
+    const circle = document.querySelector('#paint-circle');
+    const elementRule = document.querySelector('#element-rule');
+    const classRule = document.querySelector('#class-rule');
+    const inlineStyle = document.querySelector('#inline-style');
+    const winner = document.querySelector('#winner');
+
+    function updateCircle() {
+      preview.classList.toggle('show-element-rule', elementRule.checked);
+      circle.classList.toggle('blue-fill', classRule.checked);
+
+      if (inlineStyle.checked) {
+        circle.style.fill = 'seagreen';
+      } else {
+        circle.style.removeProperty('fill');
+      }
+
+      let winningStyle = 'presentation attribute · Gold';
+
+      if (inlineStyle.checked) {
+        winningStyle = 'inline style · Green';
+      } else if (classRule.checked) {
+        winningStyle = 'CSS class · Blue';
+      } else if (elementRule.checked) {
+        winningStyle = 'element selector · Purple';
+      }
+
+      winner.textContent = 'Winner: ' + winningStyle;
+    }
+
+    [elementRule, classRule, inlineStyle].forEach((input) => {
+      input.addEventListener('change', updateCircle);
+    });
+
+    updateCircle();
+  </script>
+</body>
+</html>
