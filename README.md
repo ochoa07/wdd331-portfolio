@@ -30,6 +30,7 @@ The site deploys to GitHub Pages after each push to main.
 - [Animation Choreography and Custom Easing](unit-6/choreography/index.html)
 - [Meaningful Motion](unit-6/motion/index.html)
 - [Styling SVG with CSS](unit-6/styling-svg/index.html)
+- [Unit 7 — Reimagined BYU–Idaho Homepage](https://ochoa07.github.io/wdd331-portfolio/unit-7/reimagined-home/)
 
 ## Color System and Dark Mode
 
