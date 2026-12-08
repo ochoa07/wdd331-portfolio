@@ -6,67 +6,67 @@
     <title>Chelsea Ochoa Mata | Advanced CSS Portfolio</title>
     <script src="js/theme-preference.js"></script>
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&amp;display=swap">
 </head>
-<body>
-   <main>
-        <header class="hero">
+<body class="portfolio-home">
+    <main>
+        <header class="portfolio-header">
             <div class="theme-toolbar">
+                <a class="portfolio-brand" href="./">Chelsea Ochoa Mata</a>
+
+                <nav class="portfolio-nav" aria-label="Portfolio navigation">
+                    <a href="#assignments-title">Projects</a>
+                    <a href="resume.html">Resume</a>
+                </nav>
+
                 <details class="theme-menu">
                     <summary class="theme-control">
                         <span class="visually-hidden">Color scheme</span>
                     </summary>
 
-                    <div class="theme-extra"
-                        role="group"
-                        aria-label="Choose color scheme">
-
-                        <label class="theme-control theme-pick"
-                            data-theme-pick="light">
-                            <input name="theme-preference"
-                                type="radio"
-                                value="light">
+                    <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                        <label class="theme-control theme-pick" data-theme-pick="light">
+                            <input name="theme-preference" type="radio" value="light">
                             <span aria-hidden="true">&#9788;&#65039;</span>
                             <span class="visually-hidden">Light</span>
                         </label>
 
-                        <label class="theme-control theme-pick"
-                            data-theme-pick="system">
-                            <input name="theme-preference"
-                                type="radio"
-                                value="system"
-                                checked>
+                        <label class="theme-control theme-pick" data-theme-pick="system">
+                            <input name="theme-preference" type="radio" value="system" checked>
                             <span aria-hidden="true">&#9881;&#65039;</span>
                             <span class="visually-hidden">System default</span>
                         </label>
 
-                        <label class="theme-control theme-pick"
-                            data-theme-pick="dark">
-                            <input name="theme-preference"
-                                type="radio"
-                                value="dark">
+                        <label class="theme-control theme-pick" data-theme-pick="dark">
+                            <input name="theme-preference" type="radio" value="dark">
                             <span aria-hidden="true">&#127766;</span>
                             <span class="visually-hidden">Dark</span>
                         </label>
-
                     </div>
                 </details>
             </div>
-            <p class="eyebrow">A little of what I’m learning</p>
-
-            <h1>Hi, I’m Chelsea</h1>
-
-            <p>
-                I’m Chelsea Ochoa Mata, a Software Engineering student
-                at BYU–Idaho. I like making websites that look good
-                and feel easy to use.
-            </p>
-
-            <p>
-                This is my portfolio for WDD 331R Advanced CSS.
-                Each project is a chance to try something new
-                and make it my own.
-            </p>
         </header>
+
+        <section class="hero" aria-labelledby="portfolio-title">
+            <div class="portfolio-hero-layout">
+                <div class="portfolio-intro">
+                    <h1 id="portfolio-title">Hi, I’m Chelsea</h1>
+
+                    <p class="portfolio-subtitle">
+                        Software engineering student at BYU–Idaho.
+                    </p>
+
+                    <p>
+                        I like making websites that look good and feel easy to use.
+                        This is where I share what I’m learning in WDD 331R Advanced CSS.
+                    </p>
+
+                    <a class="portfolio-button" href="#assignments-title">
+                        Explore projects <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
 
         <nav class="portfolio-card" aria-labelledby="assignments-title">
             <h2 id="assignments-title">What I’ve been working on</h2>
@@ -77,18 +77,14 @@
                 <li>
                     <a href="unit-1/custom-properties/index.html">
                         <strong>Custom Properties and Nesting</strong>
-                        <span>
-                            Working with colors, spacing, and reusable styles.
-                        </span>
+                        <span>Working with colors, spacing, and reusable styles.</span>
                     </a>
                 </li>
 
                 <li>
                     <a href="unit-2/layered-components/index.html">
                         <strong>Layered Components</strong>
-                        <span>
-                            Giving each style a place and bringing it all together.
-                        </span>
+                        <span>Giving each style a place and bringing it all together.</span>
                     </a>
                 </li>
 
@@ -98,113 +94,109 @@
                         <span>Using named breakpoints for responsive styles.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="color-system.html">
                         <strong>Tokenized Color System and Dark Mode</strong>
-                        <span>
-                            Shared color tokens and a theme choice that stays saved.
-                        </span>
+                        <span>Shared color tokens and a theme choice that stays saved.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-3/visual-effects/index.html">
                         <strong>Visual Effects</strong>
-                        <span>
-                            Shadows, gradients, filters, and image shapes.
-                        </span>
+                        <span>Shadows, gradients, filters, and image shapes.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-3/clip-and-mask/index.html">
                         <strong>Clip Path and Mask Image</strong>
-                        <span>
-                            Exploring image shapes, clipped edges, and soft fades.
-                        </span>
+                        <span>Exploring image shapes, clipped edges, and soft fades.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-4/grid-layouts/editorial.html">
                         <strong>Editorial Layout</strong>
-                        <span>
-                            Named grid areas with a responsive article and sidebar.
-                        </span>
+                        <span>Named grid areas with a responsive article and sidebar.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-4/grid-layouts/cards.html">
                         <strong>Responsive Card Grid</strong>
-                        <span>
-                            Auto-fit columns with sunset images using aspect-ratio and object-fit.
-                        </span>
+                        <span>Auto-fit columns with sunset images using aspect-ratio and object-fit.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-4/advanced/container-demo.html">
                         <strong>Container Query Demo</strong>
-                        <span>
-                            The same card adapts to narrow and wide spaces.
-                        </span>
+                        <span>The same card adapts to narrow and wide spaces.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-4/advanced/sticky-demo.html">
                         <strong>Sticky Positioning Demo</strong>
-                        <span>
-                            The gallery heading stays visible as you scroll through the photos.
-                        </span>
+                        <span>The gallery heading stays visible as you scroll through the photos.</span>
                     </a>
                 </li>
+
                 <li>
                     <a href="unit-4/flex-min-width/index.html">
                         <strong>Min-Width on Flex Items</strong>
                         <span>
-                            A before-and-after example showing how min-width: 0 lets a flex item shrink.
+                            A before-and-after example showing how min-width: 0
+                            lets a flex item shrink.
                         </span>
                     </a>
                 </li>
+
                 <li>
                     <a href="resume.html">
                         <strong>Resume</strong>
-                        <span>
-                            My education, experience, and projects,
-                            with a print-friendly layout.
-                        </span>
+                        <span>My education, experience, and projects, with a print-friendly layout.</span>
                     </a>
                 </li>
 
                 <li>
                     <a href="contact.html">
                         <strong>Contact</strong>
+                        <span>A practice contact form with styled fields and a growing message box.</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="unit-6/choreography/index.html">
+                        <strong>Animation Choreography and Custom Easing</strong>
+                        <span>Compare card entrances, easing curves, and loading animations.</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="unit-6/motion/index.html">
+                        <strong>Meaningful Motion</strong>
+                        <span>Hover effects, a live status pulse, and reduced-motion support.</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="unit-6/styling-svg/index.html">
+                        <strong>Styling SVG with CSS</strong>
+                        <span>See which style wins and how icons can match their text.</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="unit-7/reimagined-home/">
+                        <strong>Reimagined BYU–Idaho Homepage</strong>
                         <span>
-                            A practice contact form with styled fields
-                            and a growing message box.
+                            An unofficial homepage with a responsive layout and light and dark themes.
                         </span>
                     </a>
                 </li>
-                <li>
-                <a href="unit-6/choreography/index.html">
-                    <strong>Animation Choreography and Custom Easing</strong>
-                    <span>
-                        Compare card entrances, easing curves, and loading animations.
-                    </span>
-                </a>
-            </li>
-            <li>
-                <a href="unit-6/motion/index.html">
-                    <strong>Meaningful Motion</strong>
-                    <span>Hover effects, a live status pulse, and reduced-motion support.</span>
-                </a>
-            </li>
-            <li>
-                <a href="unit-6/styling-svg/index.html">
-                    <strong>Styling SVG with CSS</strong>
-                    <span>See which style wins and how icons can match their text.</span>
-                </a>
-            </li>
-            <li>
-                <a href="unit-7/reimagined-home/">Unit 7 — Reimagined BYU–Idaho Homepage</a>
-            </li>
-
             </ul>
         </nav>
 

@@ -1,4 +1,4 @@
-/* Hero */
+/* Shared hero */
 .hero {
     padding: clamp(1.5rem, 4vw, 3rem);
     border: 1px solid var(--color-border);
@@ -28,7 +28,7 @@
     max-width: 42rem;
 }
 
-/* Open assignment section */
+/* Assignment section */
 .portfolio-card {
     padding: 0;
     border: 0;
@@ -41,7 +41,6 @@
     margin-top: 0.75rem;
 }
 
-/* Assignment cards */
 .assignment-list {
     display: grid;
     grid-template-columns: 1fr;
@@ -65,47 +64,181 @@
     border-radius: var(--radius-card);
     background: var(--color-surface);
     text-decoration: none;
-    transition:
-        background-color var(--transition-base),
-        border-color var(--transition-base);
 }
 
-.assignment-list a:hover {
+.assignment-list a:hover,
+.portfolio-home .assignment-list a:focus-visible {
     border-color: var(--color-primary);
     background-color: var(--color-hero-tint);
 }
 
-.assignment-list strong {
+.assignment-list strong,
+.assignment-list span {
     display: block;
-    color: var(--color-text);
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
+}
+
+.assignment-list strong {
+    color: var(--color-text);
 }
 
 .assignment-list span {
-    display: block;
     margin-top: 0.75rem;
     color: var(--color-muted);
-    font-size: var(--font-size-body);
-    line-height: var(--line-height-body);
 }
 
-/* Tablet: two columns */
 @media (min-width: 40rem) {
     .assignment-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* Desktop: three columns */
 @media (min-width: 64rem) {
     .assignment-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Portfolio homepage theme */
+.portfolio-home {
+    --font-family-body: "Instrument Sans", system-ui, sans-serif;
+    --font-family-heading: var(--font-family-body);
+    --color-bg: light-dark(#fbf8ff, #171324);
+    --color-surface: light-dark(#fff, #241d34);
+    --color-text: light-dark(#321836, #f5eafa);
+    --color-muted: light-dark(#55445c, #d5c5de);
+    --color-primary: light-dark(#702780, #e4baff);
+    --color-primary-hover: light-dark(#481652, #f2d9ff);
+    --color-border: light-dark(#d9bee9, #665477);
+    --color-hero-tint: light-dark(#f4eafa, #322346);
+}
+
+/* Portfolio header */
+.portfolio-header .theme-toolbar,
+.portfolio-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem clamp(0.75rem, 3vw, 1.75rem);
+}
+
+.portfolio-header .theme-toolbar {
+    justify-content: flex-start;
+}
+
+.portfolio-header a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.portfolio-header a:hover {
+    text-decoration: underline;
+}
+
+.portfolio-brand {
+    margin-inline-end: auto;
+    font-weight: 600;
+}
+
+/* Portfolio hero */
+.portfolio-home .portfolio-header + .hero {
+    margin-top: 1.25rem;
+}
+
+.portfolio-home .hero {
+    border: 0;
+    border-radius: 1.75rem;
+    background:
+        radial-gradient(
+            ellipse at 90% 12%,
+            light-dark(#bce0f9, #284364),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 85% 100%,
+            light-dark(#f8cdea, #4c2858),
+            transparent 58%
+        ),
+        light-dark(#eee1fa, #2a1d40);
+    background-size: 130% 130%, 130% 130%, auto;
+    background-position: 100% 0%, 100% 100%, 0 0;
+}
+
+.portfolio-home .hero h1 {
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}
+
+.portfolio-home .portfolio-intro {
+    max-width: 44rem;
+}
+
+.portfolio-intro > * + * {
+    margin-top: 0.85rem;
+}
+
+.portfolio-subtitle {
+    color: var(--color-text);
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 500;
+}
+
+.portfolio-home .portfolio-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    background: light-dark(#65216e, #e7c2f7);
+    color: light-dark(#fff, #321836);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.portfolio-home .portfolio-button:hover {
+    text-decoration: underline;
+}
+
+/* Portfolio project cards */
+.portfolio-home .portfolio-card h2,
+.portfolio-home .assignment-list strong {
+    font-weight: 600;
+}
+
+.portfolio-home .assignment-list a {
+    border-top-width: 1px;
+    border-radius: 1rem;
+}
+
+.portfolio-home .assignment-list a::after {
+    content: "→" / "";
+    margin-top: auto;
+    padding-top: 0.65rem;
+    color: var(--color-primary);
+}
+
+/* Motion only when allowed by the visitor's preferences */
+@media (prefers-reduced-motion: no-preference) {
     .assignment-list a {
-        transition: none;
+        transition:
+            background-color var(--transition-base),
+            border-color var(--transition-base);
+    }
+
+    .portfolio-home .hero {
+        animation: portfolio-gradient-drift 4.5s ease-in-out;
+    }
+}
+
+@keyframes portfolio-gradient-drift {
+    0%, 100% {
+        background-position: 100% 0%, 100% 100%, 0 0;
+    }
+
+    50% {
+        background-position: 76% 18%, 86% 78%, 0 0;
     }
 }
